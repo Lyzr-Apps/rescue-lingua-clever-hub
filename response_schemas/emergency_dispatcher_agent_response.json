@@ -1,0 +1,71 @@
+{
+  "agent_name": "Emergency Dispatcher Agent",
+  "agent_id": "698586ba1caa4e686dd66dc6",
+  "agent_purpose": "emergency_dispatcher",
+  "description": "Triggers emergency rescue calls to local animal rescue services and provides immediate critical care instructions (Case 3)",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispatchStatus": "string",
+      "rescueServiceCalled": "string",
+      "criticalCareInstructions": [
+        "string"
+      ],
+      "estimatedArrival": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispatchStatus": "Dispatched",
+      "rescueServiceCalled": "Austin Large Animal Emergency Rescue - (512) 555-2473",
+      "criticalCareInstructions": [
+        "Stay calm and approach your horse quietly to avoid startling her.",
+        "Ensure the area is safe from traffic, equipment, or anything that could further harm the horse.",
+        "Do not attempt to force the horse to stand up\u2014this could cause additional injury.",
+        "If she is on her side, gently keep her head and neck straight to maintain an open airway, but do not pull on her head.",
+        "Check for signs of bleeding or obvious injury\u2014apply gentle pressure with a clean cloth if there is significant bleeding.",
+        "Keep her as calm and quiet as possible\u2014reduce noise, do not crowd her, and clear any bystanders.",
+        "If possible, provide shade if she is in direct sun, but do not move her.",
+        "Monitor breathing and pulse (if you know how) while waiting for rescue services.",
+        "Have her medical history or medication information ready for rescuers on arrival."
+      ],
+      "estimatedArrival": "Within 30-45 minutes"
+    },
+    "metadata": {
+      "agent_name": "Emergency Dispatcher Agent",
+      "timestamp": "2024-06-12T20:35:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:17:52.063220",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispatchStatus": "Dispatched",
+      "rescueServiceCalled": "Austin Large Animal Emergency Rescue - (512) 555-2473",
+      "criticalCareInstructions": [
+        "Stay calm and approach your horse quietly to avoid startling her.",
+        "Ensure the area is safe from traffic, equipment, or anything that could further harm the horse.",
+        "Do not attempt to force the horse to stand up\u2014this could cause additional injury.",
+        "If she is on her side, gently keep her head and neck straight to maintain an open airway, but do not pull on her head.",
+        "Check for signs of bleeding or obvious injury\u2014apply gentle pressure with a clean cloth if there is significant bleeding.",
+        "Keep her as calm and quiet as possible\u2014reduce noise, do not crowd her, and clear any bystanders.",
+        "If possible, provide shade if she is in direct sun, but do not move her.",
+        "Monitor breathing and pulse (if you know how) while waiting for rescue services.",
+        "Have her medical history or medication information ready for rescuers on arrival."
+      ],
+      "estimatedArrival": "Within 30-45 minutes"
+    },
+    "metadata": {
+      "agent_name": "Emergency Dispatcher Agent",
+      "timestamp": "2024-06-12T20:35:00Z"
+    }
+  },
+  "test_passed": true
+}

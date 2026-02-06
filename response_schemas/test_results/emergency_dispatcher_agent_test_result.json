@@ -1,0 +1,33 @@
+{
+  "agent_name": "Emergency Dispatcher Agent",
+  "agent_id": "698586ba1caa4e686dd66dc6",
+  "test_message": "My horse collapsed and isn't getting up! She's breathing but very weak. Location: Rural farm, Austin TX",
+  "expected_purpose": "Case 3 - Emergency dispatch for critical situations",
+  "timestamp": "2026-02-06T06:17:52.062708",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispatchStatus": "Dispatched",
+      "rescueServiceCalled": "Austin Large Animal Emergency Rescue - (512) 555-2473",
+      "criticalCareInstructions": [
+        "Stay calm and approach your horse quietly to avoid startling her.",
+        "Ensure the area is safe from traffic, equipment, or anything that could further harm the horse.",
+        "Do not attempt to force the horse to stand up\u2014this could cause additional injury.",
+        "If she is on her side, gently keep her head and neck straight to maintain an open airway, but do not pull on her head.",
+        "Check for signs of bleeding or obvious injury\u2014apply gentle pressure with a clean cloth if there is significant bleeding.",
+        "Keep her as calm and quiet as possible\u2014reduce noise, do not crowd her, and clear any bystanders.",
+        "If possible, provide shade if she is in direct sun, but do not move her.",
+        "Monitor breathing and pulse (if you know how) while waiting for rescue services.",
+        "Have her medical history or medication information ready for rescuers on arrival."
+      ],
+      "estimatedArrival": "Within 30-45 minutes"
+    },
+    "metadata": {
+      "agent_name": "Emergency Dispatcher Agent",
+      "timestamp": "2024-06-12T20:35:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispatchStatus\": \"Dispatched\",\n    \"rescueServiceCalled\": \"Austin Large Animal Emergency Rescue - (512) 555-2473\",\n    \"criticalCareInstructions\": [\n      \"Stay calm and approach your horse quietly to avoid startling her.\",\n      \"Ensure the area is safe from traffic, equipment, or anything that could further harm the horse.\",\n      \"Do not attempt to force the horse to stand up\u2014this could cause additional injury.\",\n      \"If she is on her side, gently keep her head and neck straight to maintain an open airway, but do not pull on her head.\",\n      \"Check for signs of bleeding or obvious injury\u2014apply gentle pressure with a clean cloth if there is significant bleeding.\",\n      \"Keep her as calm and quiet as possible\u2014reduce noise, do not crowd her, and clear any bystanders.\",\n      \"If possible, provide shade if she is in direct sun, but do not move her.\",\n      \"Monitor breathing and pulse (if you know how) while waiting for rescue services.\",\n      \"Have her medical history or medication information ready for rescuers on arrival.\"\n    ],\n    \"estimatedArrival\": \"Within 30-45 minutes\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Emergency Dispatcher Agent\",\n    \"timestamp\": \"2024-06-12T20:35:00Z\"\n  }\n}"
+}

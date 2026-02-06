@@ -1,0 +1,58 @@
+{
+  "agent_name": "Emergency Triage Manager",
+  "agent_id": "698586d5c613a65b3c4193ed",
+  "agent_purpose": "emergency_triage",
+  "description": "Receives multilingual emergency descriptions, assesses severity (Case 1/2/3), routes to appropriate sub-agent, and aggregates final response with status classification",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "severity": "string",
+      "status": "string",
+      "timestamp": "string",
+      "caseId": "string",
+      "animalType": "string",
+      "location": "string",
+      "nextSteps": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "severity": "Case 3",
+      "status": "Critical emergency: Dog ingested toxic chocolate and is experiencing severe symptoms (vomiting, heavy breathing, disorientation). Emergency responders are en route.",
+      "timestamp": "2024-06-13T15:21:00Z",
+      "caseId": "case-dog-chocolate-20240613-1521",
+      "animalType": "Dog",
+      "location": "123 Main St, San Francisco",
+      "nextSteps": "San Francisco Animal Emergency Services have been dispatched and will arrive in approximately 10 minutes. Until responders arrive: keep the dog calm and still; remove any remaining chocolate from her mouth if safe; prevent her from eating/drinking; place her on her side with head slightly elevated in a well-ventilated area; have chocolate packaging ready for responders; monitor for worsened symptoms and report any changes immediately. Do NOT induce vomiting unless instructed by a vet. Be prepared to begin CPR if breathing or pulse stops."
+    },
+    "metadata": {
+      "agent_name": "Emergency Triage Manager",
+      "timestamp": "2024-06-13T15:21:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:17:06.571789",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "severity": "Case 3",
+      "status": "Critical emergency: Dog ingested toxic chocolate and is experiencing severe symptoms (vomiting, heavy breathing, disorientation). Emergency responders are en route.",
+      "timestamp": "2024-06-13T15:21:00Z",
+      "caseId": "case-dog-chocolate-20240613-1521",
+      "animalType": "Dog",
+      "location": "123 Main St, San Francisco",
+      "nextSteps": "San Francisco Animal Emergency Services have been dispatched and will arrive in approximately 10 minutes. Until responders arrive: keep the dog calm and still; remove any remaining chocolate from her mouth if safe; prevent her from eating/drinking; place her on her side with head slightly elevated in a well-ventilated area; have chocolate packaging ready for responders; monitor for worsened symptoms and report any changes immediately. Do NOT induce vomiting unless instructed by a vet. Be prepared to begin CPR if breathing or pulse stops."
+    },
+    "metadata": {
+      "agent_name": "Emergency Triage Manager",
+      "timestamp": "2024-06-13T15:21:00Z"
+    }
+  },
+  "test_passed": true
+}

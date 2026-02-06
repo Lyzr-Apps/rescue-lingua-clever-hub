@@ -1,0 +1,32 @@
+{
+  "agent_name": "Health Advisor Agent",
+  "agent_id": "6985868c07ec48e3dc90a16b",
+  "test_message": "My cat has been sneezing a lot today and her eyes are a bit watery. She's eating normally though.",
+  "expected_purpose": "Case 1 - Home care recommendations for minor issues",
+  "timestamp": "2026-02-06T06:17:24.213619",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "recommendations": [
+        "Monitor your cat's eating, drinking, and general behavior closely for any changes.",
+        "Gently wipe away eye discharge using a clean, damp cloth (use a separate cloth for each eye).",
+        "Keep her indoor environment warm, draft-free, and minimize exposure to dust or strong scents.",
+        "Ensure she has access to fresh water at all times."
+      ],
+      "homeCareTips": [
+        "If possible, use a humidifier in the room where your cat spends most of her time to ease her breathing.",
+        "Clean her bedding and living area regularly to reduce irritants.",
+        "Wash your hands after handling your cat, especially if there is noticeable discharge."
+      ],
+      "preventiveAdvice": "Keep your cat indoors to limit exposure to other animals that may carry respiratory infections. Regularly clean her food and water dishes, and avoid using scented litter or sprays near her.",
+      "followUpNeeded": false
+    },
+    "metadata": {
+      "agent_name": "Health Advisor Agent",
+      "timestamp": "2024-06-14T11:22:37Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"recommendations\": [\n      \"Monitor your cat's eating, drinking, and general behavior closely for any changes.\",\n      \"Gently wipe away eye discharge using a clean, damp cloth (use a separate cloth for each eye).\",\n      \"Keep her indoor environment warm, draft-free, and minimize exposure to dust or strong scents.\",\n      \"Ensure she has access to fresh water at all times.\"\n    ],\n    \"homeCareTips\": [\n      \"If possible, use a humidifier in the room where your cat spends most of her time to ease her breathing.\",\n      \"Clean her bedding and living area regularly to reduce irritants.\",\n      \"Wash your hands after handling your cat, especially if there is noticeable discharge.\"\n    ],\n    \"preventiveAdvice\": \"Keep your cat indoors to limit exposure to other animals that may carry respiratory infections. Regularly clean her food and water dishes, and avoid using scented litter or sprays near her.\",\n    \"followUpNeeded\": false\n  },\n  \"metadata\": {\n    \"agent_name\": \"Health Advisor Agent\",\n    \"timestamp\": \"2024-06-14T11:22:37Z\"\n  }\n}"
+}

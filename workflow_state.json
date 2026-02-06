@@ -1,0 +1,120 @@
+{
+  "workflow_name": "24/7 Multilingual Animal Rescue Hotline AI",
+  "created_at": "2026-02-06",
+  "agents": {
+    "emergency_triage_manager": {
+      "agent_id": "698586d5c613a65b3c4193ed",
+      "name": "Emergency Triage Manager",
+      "type": "manager",
+      "description": "Receives multilingual emergency descriptions, assesses severity (Case 1/2/3), routes to appropriate sub-agent, aggregates final response with status classification",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6985868c07ec48e3dc90a16b",
+        "698586a36417bacaca9cf903",
+        "698586ba1caa4e686dd66dc6"
+      ]
+    },
+    "health_advisor_agent": {
+      "agent_id": "6985868c07ec48e3dc90a16b",
+      "name": "Health Advisor Agent",
+      "type": "sub-agent",
+      "description": "Handles Case 1 - provides home care recommendations, first-aid guidance, and preventive advice for minor pet health issues",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.4,
+      "top_p": 1,
+      "knowledge_base": {
+        "rag_id": "6985867ede7de278e55d2842",
+        "rag_name": "animalhealthprotocolsc7bl",
+        "description": "animal health protocols"
+      }
+    },
+    "vet_locator_agent": {
+      "agent_id": "698586a36417bacaca9cf903",
+      "name": "Vet Locator Agent",
+      "type": "sub-agent",
+      "description": "Handles Case 2 - searches nearby veterinary clinics based on user location, provides contact details, directions, and appointment suggestions",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "knowledge_base": {
+        "rag_id": "6985867ede7de278e55d2844",
+        "rag_name": "regionalvetdatabasefzzw",
+        "description": "regional vet database"
+      }
+    },
+    "emergency_dispatcher_agent": {
+      "agent_id": "698586ba1caa4e686dd66dc6",
+      "name": "Emergency Dispatcher Agent",
+      "type": "sub-agent",
+      "description": "Handles Case 3 - triggers emergency rescue calls to local animal rescue services, provides immediate critical care instructions while help is dispatched",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "top_p": 1,
+      "integrations": [
+        {
+          "tool_name": "twilio",
+          "tool_source": "composio",
+          "action_names": ["TWILIO_MAKE_A_PHONE_CALL"]
+        }
+      ]
+    }
+  },
+  "knowledge_bases": {
+    "animal_health_protocols": {
+      "rag_id": "6985867ede7de278e55d2842",
+      "rag_name": "animalhealthprotocolsc7bl",
+      "description": "Knowledge base containing animal health protocols, home care recommendations, first-aid guidance, and preventive advice for minor pet health issues"
+    },
+    "regional_vet_database": {
+      "rag_id": "6985867ede7de278e55d2844",
+      "rag_name": "regionalvetdatabasefzzw",
+      "description": "Knowledge base containing regional veterinary clinic information including contact details, locations, directions, and appointment availability"
+    }
+  },
+  "workflow_structure": {
+    "trigger": "Submit Emergency on Chat Interface",
+    "flow": [
+      {
+        "step": 1,
+        "agent": "Emergency Triage Manager",
+        "action": "Receives emergency, assesses severity, classifies as Case 1/2/3"
+      },
+      {
+        "step": 2,
+        "agent": "Routing Decision",
+        "action": "Routes to appropriate sub-agent based on case severity"
+      },
+      {
+        "step": 3,
+        "agents": [
+          {
+            "name": "Health Advisor Agent",
+            "case": "Case 1",
+            "action": "Provides home care recommendations and first-aid guidance"
+          },
+          {
+            "name": "Vet Locator Agent",
+            "case": "Case 2",
+            "action": "Locates nearby vets and provides appointment suggestions"
+          },
+          {
+            "name": "Emergency Dispatcher Agent",
+            "case": "Case 3",
+            "action": "Dispatches emergency rescue and provides critical care instructions"
+          }
+        ]
+      },
+      {
+        "step": 4,
+        "agent": "Emergency Triage Manager",
+        "action": "Aggregates response and returns final status with classification"
+      }
+    ]
+  }
+}

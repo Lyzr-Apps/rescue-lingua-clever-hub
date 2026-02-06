@@ -1,0 +1,71 @@
+{
+  "agent_name": "Health Advisor Agent",
+  "agent_id": "6985868c07ec48e3dc90a16b",
+  "agent_purpose": "health_advisor",
+  "description": "Provides home care recommendations, first-aid guidance, and preventive advice for minor pet health issues (Case 1)",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "recommendations": [
+        "string"
+      ],
+      "homeCareTips": [
+        "string"
+      ],
+      "preventiveAdvice": "string",
+      "followUpNeeded": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "recommendations": [
+        "Monitor your cat's eating, drinking, and general behavior closely for any changes.",
+        "Gently wipe away eye discharge using a clean, damp cloth (use a separate cloth for each eye).",
+        "Keep her indoor environment warm, draft-free, and minimize exposure to dust or strong scents.",
+        "Ensure she has access to fresh water at all times."
+      ],
+      "homeCareTips": [
+        "If possible, use a humidifier in the room where your cat spends most of her time to ease her breathing.",
+        "Clean her bedding and living area regularly to reduce irritants.",
+        "Wash your hands after handling your cat, especially if there is noticeable discharge."
+      ],
+      "preventiveAdvice": "Keep your cat indoors to limit exposure to other animals that may carry respiratory infections. Regularly clean her food and water dishes, and avoid using scented litter or sprays near her.",
+      "followUpNeeded": false
+    },
+    "metadata": {
+      "agent_name": "Health Advisor Agent",
+      "timestamp": "2024-06-14T11:22:37Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:17:24.214097",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "recommendations": [
+        "Monitor your cat's eating, drinking, and general behavior closely for any changes.",
+        "Gently wipe away eye discharge using a clean, damp cloth (use a separate cloth for each eye).",
+        "Keep her indoor environment warm, draft-free, and minimize exposure to dust or strong scents.",
+        "Ensure she has access to fresh water at all times."
+      ],
+      "homeCareTips": [
+        "If possible, use a humidifier in the room where your cat spends most of her time to ease her breathing.",
+        "Clean her bedding and living area regularly to reduce irritants.",
+        "Wash your hands after handling your cat, especially if there is noticeable discharge."
+      ],
+      "preventiveAdvice": "Keep your cat indoors to limit exposure to other animals that may carry respiratory infections. Regularly clean her food and water dishes, and avoid using scented litter or sprays near her.",
+      "followUpNeeded": false
+    },
+    "metadata": {
+      "agent_name": "Health Advisor Agent",
+      "timestamp": "2024-06-14T11:22:37Z"
+    }
+  },
+  "test_passed": true
+}

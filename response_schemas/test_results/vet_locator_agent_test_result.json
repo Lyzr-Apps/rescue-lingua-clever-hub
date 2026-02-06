@@ -1,0 +1,43 @@
+{
+  "agent_name": "Vet Locator Agent",
+  "agent_id": "698586a36417bacaca9cf903",
+  "test_message": "My dog has a deep cut on his paw from running outside. It's bleeding but not too heavily. Location: Downtown Los Angeles",
+  "expected_purpose": "Case 2 - Find nearby vets for moderate issues",
+  "timestamp": "2026-02-06T06:17:35.344658",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "vets": [
+        {
+          "name": "Downtown Animal Care Center",
+          "address": "1120 W Washington Blvd, Los Angeles, CA 90015",
+          "phone": "(213) 748-8000",
+          "distance": "approx. 1 mile from downtown LA center",
+          "availability": "Open 24/7, walk-ins accepted"
+        },
+        {
+          "name": "VCA Angel Animal Hospital",
+          "address": "4364 S Main St, Los Angeles, CA 90037",
+          "phone": "(323) 232-5616",
+          "distance": "approx. 2.5 miles from downtown LA",
+          "availability": "Open Mon-Fri 8am-7pm, Sat 8am-5pm, call for current availability"
+        },
+        {
+          "name": "Los Angeles Veterinary Center",
+          "address": "3525 N Figueroa St, Los Angeles, CA 90065",
+          "phone": "(323) 225-4228",
+          "distance": "approx. 3.5 miles from downtown LA",
+          "availability": "Open Mon-Sat 8am-6pm, closed Sun"
+        }
+      ],
+      "appointmentSuggestions": "Given the moderate but non-severe bleeding, we recommend visiting the Downtown Animal Care Center immediately, as they are open 24/7 and accept walk-ins. If unavailable, call the next closest clinic to check their current wait times and book an appointment. Apply gentle pressure to your dog's paw with a clean cloth en route to control bleeding. Bring your dog's vaccination record if available."
+    },
+    "metadata": {
+      "agent_name": "Vet Locator Agent",
+      "timestamp": "2024-06-15T12:44:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"vets\": [\n      {\n        \"name\": \"Downtown Animal Care Center\",\n        \"address\": \"1120 W Washington Blvd, Los Angeles, CA 90015\",\n        \"phone\": \"(213) 748-8000\",\n        \"distance\": \"approx. 1 mile from downtown LA center\",\n        \"availability\": \"Open 24/7, walk-ins accepted\"\n      },\n      {\n        \"name\": \"VCA Angel Animal Hospital\",\n        \"address\": \"4364 S Main St, Los Angeles, CA 90037\",\n        \"phone\": \"(323) 232-5616\",\n        \"distance\": \"approx. 2.5 miles from downtown LA\",\n        \"availability\": \"Open Mon-Fri 8am-7pm, Sat 8am-5pm, call for current availability\"\n      },\n      {\n        \"name\": \"Los Angeles Veterinary Center\",\n        \"address\": \"3525 N Figueroa St, Los Angeles, CA 90065\",\n        \"phone\": \"(323) 225-4228\",\n        \"distance\": \"approx. 3.5 miles from downtown LA\",\n        \"availability\": \"Open Mon-Sat 8am-6pm, closed Sun\"\n      }\n    ],\n    \"appointmentSuggestions\": \"Given the moderate but non-severe bleeding, we recommend visiting the Downtown Animal Care Center immediately, as they are open 24/7 and accept walk-ins. If unavailable, call the next closest clinic to check their current wait times and book an appointment. Apply gentle pressure to your dog's paw with a clean cloth en route to control bleeding. Bring your dog's vaccination record if available.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Vet Locator Agent\",\n    \"timestamp\": \"2024-06-15T12:44:00Z\"\n  }\n}"
+}

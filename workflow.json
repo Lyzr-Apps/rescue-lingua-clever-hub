@@ -1,0 +1,185 @@
+{
+  "workflow_name": "24/7 Multilingual Animal Rescue Hotline AI",
+  "workflow_description": "Complete emergency triage and response system for animal rescue with multilingual support, severity assessment, and specialized routing",
+  "version": "1.0.0",
+  "created_at": "2026-02-06",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Emergency Hotline Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "emergency_triage_manager",
+      "type": "Agent",
+      "label": "Emergency Triage Manager",
+      "nodeCategory": "agent",
+      "agent_id": "698586d5c613a65b3c4193ed",
+      "agent_name": "Emergency Triage Manager",
+      "agent_type": "manager",
+      "managed_agents": [
+        "6985868c07ec48e3dc90a16b",
+        "698586a36417bacaca9cf903",
+        "698586ba1caa4e686dd66dc6"
+      ]
+    },
+    {
+      "id": "health_advisor_agent",
+      "type": "Agent",
+      "label": "Health Advisor Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985868c07ec48e3dc90a16b",
+      "agent_name": "Health Advisor Agent",
+      "agent_type": "sub-agent",
+      "case_type": "Case 1"
+    },
+    {
+      "id": "vet_locator_agent",
+      "type": "Agent",
+      "label": "Vet Locator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698586a36417bacaca9cf903",
+      "agent_name": "Vet Locator Agent",
+      "agent_type": "sub-agent",
+      "case_type": "Case 2"
+    },
+    {
+      "id": "emergency_dispatcher_agent",
+      "type": "Agent",
+      "label": "Emergency Dispatcher Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698586ba1caa4e686dd66dc6",
+      "agent_name": "Emergency Dispatcher Agent",
+      "agent_type": "sub-agent",
+      "case_type": "Case 3"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Response Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "emergency_triage_manager",
+      "label": "Emergency Report"
+    },
+    {
+      "source": "emergency_triage_manager",
+      "target": "health_advisor_agent",
+      "label": "Case 1: Minor Issues"
+    },
+    {
+      "source": "emergency_triage_manager",
+      "target": "vet_locator_agent",
+      "label": "Case 2: Moderate Issues"
+    },
+    {
+      "source": "emergency_triage_manager",
+      "target": "emergency_dispatcher_agent",
+      "label": "Case 3: Critical Emergency"
+    },
+    {
+      "source": "health_advisor_agent",
+      "target": "output_node",
+      "label": "Home Care Response"
+    },
+    {
+      "source": "vet_locator_agent",
+      "target": "output_node",
+      "label": "Vet Locator Response"
+    },
+    {
+      "source": "emergency_dispatcher_agent",
+      "target": "output_node",
+      "label": "Emergency Dispatch Response"
+    }
+  ],
+  "agents": {
+    "manager": {
+      "agent_id": "698586d5c613a65b3c4193ed",
+      "name": "Emergency Triage Manager",
+      "description": "Receives multilingual emergency descriptions, assesses severity (Case 1/2/3), routes to appropriate sub-agent, aggregates final response with status classification",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Submit Emergency on Chat Interface"
+    },
+    "sub_agents": [
+      {
+        "agent_id": "6985868c07ec48e3dc90a16b",
+        "name": "Health Advisor Agent",
+        "description": "Handles Case 1 - provides home care recommendations, first-aid guidance, and preventive advice for minor pet health issues",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 1,
+        "trigger": "Auto (via Manager)",
+        "knowledge_base": {
+          "rag_id": "6985867ede7de278e55d2842",
+          "rag_name": "animalhealthprotocolsc7bl"
+        }
+      },
+      {
+        "agent_id": "698586a36417bacaca9cf903",
+        "name": "Vet Locator Agent",
+        "description": "Handles Case 2 - searches nearby veterinary clinics based on user location, provides contact details, directions, and appointment suggestions",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "trigger": "Auto (via Manager)",
+        "knowledge_base": {
+          "rag_id": "6985867ede7de278e55d2844",
+          "rag_name": "regionalvetdatabasefzzw"
+        }
+      },
+      {
+        "agent_id": "698586ba1caa4e686dd66dc6",
+        "name": "Emergency Dispatcher Agent",
+        "description": "Handles Case 3 - triggers emergency rescue calls to local animal rescue services, provides immediate critical care instructions while help is dispatched",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "trigger": "Auto (via Manager)",
+        "tools": [
+          {
+            "tool_name": "twilio",
+            "tool_source": "composio",
+            "action_names": ["TWILIO_MAKE_A_PHONE_CALL"]
+          }
+        ]
+      }
+    ]
+  },
+  "knowledge_bases": [
+    {
+      "rag_id": "6985867ede7de278e55d2842",
+      "rag_name": "animalhealthprotocolsc7bl",
+      "name": "animal_health_protocols",
+      "description": "Knowledge base containing animal health protocols, home care recommendations, first-aid guidance, and preventive advice for minor pet health issues",
+      "linked_to": "Health Advisor Agent"
+    },
+    {
+      "rag_id": "6985867ede7de278e55d2844",
+      "rag_name": "regionalvetdatabasefzzw",
+      "name": "regional_vet_database",
+      "description": "Knowledge base containing regional veterinary clinic information including contact details, locations, directions, and appointment availability",
+      "linked_to": "Vet Locator Agent"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "Twilio",
+      "type": "composio",
+      "actions": ["TWILIO_MAKE_A_PHONE_CALL"],
+      "linked_to": "Emergency Dispatcher Agent",
+      "purpose": "Make emergency phone calls to local animal rescue services"
+    }
+  ]
+}
